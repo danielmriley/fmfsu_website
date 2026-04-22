@@ -1,0 +1,50 @@
+{{/*
+  Partial: page-hero.html
+  Gradient hero for interior pages — matches homepage style.
+
+  Usage: {{ partial "page-hero.html" (dict
+    "title"      "Page Title"
+    "subtitle"   "Optional gold subtitle"
+    "badge"      "Optional small badge"
+    "breadcrumb" (slice (dict "label" "Parent" "url" "/parent/") (dict "label" "Current"))
+  ) }}
+*/}}
+{{ $title      := .title }}
+{{ $subtitle   := .subtitle }}
+{{ $badge      := .badge }}
+{{ $breadcrumb := .breadcrumb }}
+
+<section class="relative bg-gradient-to-br from-garnet-dark via-garnet to-[#9a3050] text-white overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+    <span class="absolute top-6  left-10  text-[8rem] font-mono text-white/5 leading-none">∀</span>
+    <span class="absolute top-16 right-28 text-[7rem] font-mono text-white/5 leading-none">⊢</span>
+    <span class="absolute bottom-6 left-[38%] text-[7rem] font-mono text-white/5 leading-none">∃</span>
+    <span class="absolute top-1/2 right-16  text-[6rem] font-mono text-white/5 leading-none">φ</span>
+  </div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+    {{ with $breadcrumb }}
+    <nav class="flex items-center gap-1.5 text-sm mb-5" aria-label="Breadcrumb">
+      {{ range $i, $crumb := . }}
+        {{ if $i }}<span class="text-white/30 mx-0.5">/</span>{{ end }}
+        {{ with $crumb.url }}
+          <a href="{{ . }}" class="text-white/60 hover:text-gold transition-colors">{{ $crumb.label }}</a>
+        {{ else }}
+          <span class="text-white/90">{{ $crumb.label }}</span>
+        {{ end }}
+      {{ end }}
+    </nav>
+    {{ end }}
+
+    {{ with $badge }}
+    <div class="inline-flex items-center bg-white/10 border border-gold/30 rounded-full px-4 py-1 text-gold text-sm font-medium mb-5">
+      {{ . }}
+    </div>
+    {{ end }}
+
+    <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight max-w-3xl">{{ $title }}</h1>
+    {{ with $subtitle }}
+    <p class="text-xl text-gold/90 font-light mt-3 max-w-2xl leading-snug">{{ . }}</p>
+    {{ end }}
+  </div>
+</section>

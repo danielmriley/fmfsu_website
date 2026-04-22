@@ -1,0 +1,70 @@
+{{/* Partial: publication-item.html — expects a publications Page as context */}}
+{{ $p := . }}
+<li class="px-6 py-5 border-b border-gray-100 last:border-0 group">
+  <div class="flex flex-col sm:flex-row sm:items-start gap-3">
+    <div class="flex-1 min-w-0">
+      {{/* Title */}}
+      {{ if $p.Params.pdf_link }}
+      <a href="{{ $p.Params.pdf_link }}" target="_blank" rel="noopener"
+         class="font-semibold text-gray-900 hover:text-garnet transition-colors leading-snug">
+        {{ $p.Title }}
+      </a>
+      {{ else }}
+      <a href="{{ $p.RelPermalink }}"
+         class="font-semibold text-gray-900 hover:text-garnet transition-colors leading-snug">
+        {{ $p.Title }}
+      </a>
+      {{ end }}
+
+      {{/* Authors — bold PI name */}}
+      <p class="text-sm text-gray-600 mt-1">
+        {{ range $i, $a := $p.Params.authors }}
+          {{ if $i }}, {{ end }}
+          {{ if eq $a "Grigory Fedyukovich" }}<strong class="text-gray-800">{{ $a }}</strong>{{ else }}{{ $a }}{{ end }}
+        {{ end }}
+      </p>
+
+      {{/* Venue + year */}}
+      <p class="text-sm text-garnet mt-1 font-medium">
+        {{ $p.Params.venue }}
+        {{ with $p.Params.venue_full }}<span class="text-gray-500 font-normal">&mdash; {{ . }}</span>{{ end }}
+        <span class="text-gray-500 font-normal">&middot; {{ $p.Params.year }}</span>
+      </p>
+
+      {{/* Action links */}}
+      <div class="flex flex-wrap gap-3 mt-2">
+        {{ with $p.Params.pdf_link }}
+          <a href="{{ . }}" target="_blank" rel="noopener"
+             class="text-xs font-medium text-white bg-garnet hover:bg-garnet-dark px-2.5 py-1 rounded transition-colors">PDF</a>
+        {{ end }}
+        {{ with $p.Params.doi }}
+          <a href="https://doi.org/{{ . }}" target="_blank" rel="noopener"
+             class="text-xs font-medium text-garnet border border-garnet hover:bg-garnet hover:text-white px-2.5 py-1 rounded transition-colors">DOI</a>
+        {{ end }}
+        {{ with $p.Params.arxiv_link }}
+          <a href="{{ . }}" target="_blank" rel="noopener"
+             class="text-xs font-medium text-garnet border border-garnet hover:bg-garnet hover:text-white px-2.5 py-1 rounded transition-colors">arXiv</a>
+        {{ end }}
+        {{ with $p.Params.slides_link }}
+          <a href="{{ . }}" target="_blank" rel="noopener"
+             class="text-xs font-medium text-garnet border border-garnet hover:bg-garnet hover:text-white px-2.5 py-1 rounded transition-colors">Slides</a>
+        {{ end }}
+        {{ with $p.Params.code_link }}
+          <a href="{{ . }}" target="_blank" rel="noopener"
+             class="text-xs font-medium text-garnet border border-garnet hover:bg-garnet hover:text-white px-2.5 py-1 rounded transition-colors">Code</a>
+        {{ end }}
+        <a href="{{ $p.RelPermalink }}"
+           class="text-xs font-medium text-gray-500 hover:text-garnet transition-colors">Abstract</a>
+      </div>
+    </div>
+
+    {{/* Tags */}}
+    {{ with $p.Params.tags }}
+    <div class="flex flex-wrap gap-1 sm:w-36 sm:justify-end sm:flex-shrink-0">
+      {{ range . }}
+      <span class="text-xs bg-gold/20 text-garnet-dark px-2 py-0.5 rounded-full whitespace-nowrap">{{ . }}</span>
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+</li>

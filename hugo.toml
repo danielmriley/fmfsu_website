@@ -1,0 +1,81 @@
+baseURL = 'https://www.cs.fsu.edu/~grigory/group/'
+languageCode = 'en-us'
+title = 'FSU Program Verification Group'
+
+# ─── Site-wide parameters ────────────────────────────────────────────────────
+[params]
+  groupName    = "FSU Program Verification Group"
+  shortName    = "FSU PVG"
+  tagline      = "Advancing Program Correctness through Formal Methods"
+  description  = "We develop automated techniques and tools for formal verification of software systems, with a focus on invariant synthesis, relational verification, and SMT-based reasoning."
+  email        = "gfedyukovich@fsu.edu"
+  address      = "291 Love Building, 1017 Academic Way, Tallahassee, FL 32306"
+  deptURL      = "https://www.cs.fsu.edu"
+  deptName     = "Department of Computer Science"
+  fsuURL       = "https://www.fsu.edu"
+  fsuName      = "Florida State University"
+  githubOrg    = "https://github.com/grigoryfedyukovich"
+
+# ─── Navigation menu ─────────────────────────────────────────────────────────
+[menu]
+  [[menu.main]]
+    identifier = "home"
+    name       = "Home"
+    url        = "/"
+    weight     = 10
+  [[menu.main]]
+    identifier = "about"
+    name       = "About"
+    url        = "/about/"
+    weight     = 20
+  [[menu.main]]
+    identifier = "people"
+    name       = "People"
+    url        = "/people/"
+    weight     = 30
+  [[menu.main]]
+    identifier = "research"
+    name       = "Research"
+    url        = "/research/"
+    weight     = 40
+  [[menu.main]]
+    identifier = "publications"
+    name       = "Publications"
+    url        = "/publications/"
+    weight     = 50
+  [[menu.main]]
+    identifier = "news"
+    name       = "News"
+    url        = "/news/"
+    weight     = 60
+  [[menu.main]]
+    identifier = "contact"
+    name       = "Contact"
+    url        = "/contact/"
+    weight     = 70
+
+# ─── Markup ──────────────────────────────────────────────────────────────────
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      # Allows raw HTML inside Markdown (safe for trusted authors)
+      unsafe = true
+  [markup.highlight]
+    style     = "monokai"
+    noClasses = true
+
+# ─── Taxonomies ──────────────────────────────────────────────────────────────
+[taxonomies]
+  tag = "tags"
+
+# ─── Build settings ──────────────────────────────────────────────────────────
+[build]
+  writeStats = true
+
+[minify]
+  disableXML = true
+
+# ─── Hugo version requirement ────────────────────────────────────────────────
+[module]
+  [module.hugoVersion]
+    min = "0.120.0"

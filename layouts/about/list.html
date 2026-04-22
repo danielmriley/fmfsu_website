@@ -1,0 +1,94 @@
+{{ define "main" }}
+
+{{ partial "page-hero.html" (dict
+  "title"    .Title
+  "subtitle" (.Params.subtitle | default "Who we are and what we do")
+  "badge"    (.Params.badge | default "Florida State University · Computer Science")
+) }}
+
+{{/* ── Stats bar — two counts derived from content, two editorial ─────── */}}
+{{ $pubCount    := len (where site.RegularPages "Section" "publications") }}
+{{ $peopleCount := len (where (where site.RegularPages "Section" "people") ".Params.alumni" "ne" true) }}
+<div class="bg-garnet-dark text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <dl class="grid grid-cols-2 sm:grid-cols-4 divide-x divide-white/10">
+      <div class="text-center px-6 py-7">
+        <dt class="text-3xl md:text-4xl font-bold text-gold">{{ $pubCount }}</dt>
+        <dd class="text-white/65 text-xs mt-2 uppercase tracking-widest font-medium">Publications</dd>
+      </div>
+      <div class="text-center px-6 py-7">
+        <dt class="text-3xl md:text-4xl font-bold text-gold">{{ $peopleCount }}</dt>
+        <dd class="text-white/65 text-xs mt-2 uppercase tracking-widest font-medium">Active Researchers</dd>
+      </div>
+      <div class="text-center px-6 py-7">
+        <dt class="text-3xl md:text-4xl font-bold text-gold">{{ .Params.years_active | default "8+" }}</dt>
+        <dd class="text-white/65 text-xs mt-2 uppercase tracking-widest font-medium">Years Active</dd>
+      </div>
+      <div class="text-center px-6 py-7">
+        <dt class="text-3xl md:text-4xl font-bold text-gold">{{ .Params.tools_count | default "10+" }}</dt>
+        <dd class="text-white/65 text-xs mt-2 uppercase tracking-widest font-medium">Open-Source Tools</dd>
+      </div>
+    </dl>
+  </div>
+</div>
+
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
+
+  {{/* ── Prose body (mission, research areas table, funding) ───────────── */}}
+  {{ if .Content }}
+  <section>
+    <div class="prose prose-lg max-w-none
+                prose-headings:text-gray-900 prose-headings:font-bold
+                prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
+                prose-a:text-garnet prose-a:no-underline hover:prose-a:underline
+                prose-strong:text-gray-900
+                prose-table:w-full prose-td:py-2 prose-td:px-3 prose-th:py-2 prose-th:px-3">
+      {{ .Content }}
+    </div>
+  </section>
+  {{ end }}
+
+  {{/* ── Research Philosophy cards ────────────────────────────────────── */}}
+  {{ with .Params.philosophy }}
+  <section>
+    <h2 class="text-2xl font-bold text-gray-900 mb-2">Our Philosophy</h2>
+    <div class="w-12 h-1 bg-gold rounded-full mb-8"></div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {{ range . }}
+      <div class="group p-7 rounded-2xl border border-gray-100 hover:border-gold/50 hover:shadow-md transition-all bg-white">
+        <div class="text-4xl mb-4 font-mono leading-none select-none">{{ .icon }}</div>
+        <h3 class="font-bold text-gray-900 text-lg mb-2 group-hover:text-garnet transition-colors">{{ .title }}</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">{{ .description }}</p>
+      </div>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+
+  {{/* ── Join CTA ──────────────────────────────────────────────────────── */}}
+  <section class="relative bg-gradient-to-br from-garnet to-[#9a3050] rounded-2xl overflow-hidden text-white text-center p-12">
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <span class="absolute top-4 right-8  text-[5rem] font-mono text-white/5 leading-none">∃</span>
+      <span class="absolute bottom-4 left-8 text-[4rem] font-mono text-white/5 leading-none">∀</span>
+    </div>
+    <div class="relative">
+      <h2 class="text-2xl md:text-3xl font-bold mb-3">Interested in Joining Us?</h2>
+      <p class="text-white/80 max-w-xl mx-auto mb-7 leading-relaxed">
+        We welcome motivated PhD students and visiting researchers with interests in
+        formal verification, automated reasoning, and programming languages.
+      </p>
+      <div class="flex flex-wrap gap-4 justify-center">
+        <a href="/contact/"
+           class="bg-gold hover:bg-gold-dark text-garnet-dark font-semibold px-7 py-3 rounded-lg transition-colors shadow-md">
+          Get in Touch
+        </a>
+        <a href="/people/"
+           class="border-2 border-white/50 hover:border-white text-white hover:bg-white/10 font-semibold px-7 py-3 rounded-lg transition-colors">
+          Meet the Team
+        </a>
+      </div>
+    </div>
+  </section>
+
+</div>
+{{ end }}

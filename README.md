@@ -1,0 +1,443 @@
+# FSU Program Verification Group — Website
+
+A fast, static Hugo website for Prof. Grigory Fedyukovich's research group
+in the [Department of Computer Science](https://www.cs.fsu.edu) at
+[Florida State University](https://www.fsu.edu).
+
+---
+
+## Table of Contents
+
+1. [Quick Start](#1-quick-start)
+2. [Directory Structure](#2-directory-structure)
+3. [Everyday Content Management](#3-everyday-content-management)
+   - [Add / Edit a Person](#31-add--edit-a-person)
+   - [Add / Edit a Publication](#32-add--edit-a-publication)
+   - [Add / Edit a News Item](#33-add--edit-a-news-item)
+   - [Edit Static Pages](#34-edit-static-pages-about-research-contact)
+4. [Running Locally](#4-running-locally)
+5. [Building for Deployment](#5-building-for-deployment)
+6. [Deploying to FSU](#6-deploying-to-fsu)
+7. [Customization](#7-customization)
+8. [Troubleshooting](#8-troubleshooting)
+
+---
+
+## 1. Quick Start
+
+### Install Hugo
+
+Hugo is a single binary — no Node.js or package manager needed.
+
+**macOS (Homebrew):**
+```bash
+brew install hugo
+```
+
+**Linux (tarball):**
+```bash
+# Download latest extended edition from https://github.com/gohugoio/hugo/releases
+# Example for v0.127.0:
+wget https://github.com/gohugoio/hugo/releases/download/v0.127.0/hugo_extended_0.127.0_linux-amd64.tar.gz
+tar -xzf hugo_extended_0.127.0_linux-amd64.tar.gz
+sudo mv hugo /usr/local/bin/
+```
+
+**Windows (Scoop):**
+```powershell
+scoop install hugo-extended
+```
+
+Verify: `hugo version`  
+You need **v0.120.0 or newer**.
+
+### Run Locally
+
+```bash
+cd fmfsu_website
+hugo server -D          # -D also renders draft pages
+```
+
+Open **http://localhost:1313** in your browser. Changes to any file
+are reflected instantly — no refresh needed.
+
+### Build the Site
+
+```bash
+hugo                    # output goes to public/
+```
+
+---
+
+## 2. Directory Structure
+
+```
+fmfsu_website/
+├── hugo.toml                  ← Site configuration (title, nav, params)
+├── README.md                  ← This file
+│
+├── archetypes/                ← Templates for new content files
+│   ├── people.md
+│   ├── publications.md
+│   └── news.md
+│
+├── content/                   ← ALL editable content lives here
+│   ├── _index.md              ← Homepage hero text + research card data
+│   ├── about/_index.md        ← About page body
+│   ├── research/_index.md     ← Research page body
+│   ├── contact/_index.md      ← Contact page body
+│   ├── people/                ← One .md file per person
+│   ├── publications/          ← One .md file per paper
+│   └── news/                  ← One .md file per news item
+│
+├── layouts/                   ← HTML templates (edit only to change design)
+│   ├── index.html             ← Homepage layout
+│   ├── _default/              ← Fallback layouts
+│   ├── people/                ← People list + profile page
+│   ├── publications/          ← Publications list + paper page
+│   ├── news/                  ← News list + post page
+│   ├── contact/               ← Contact page
+│   └── partials/              ← Reusable snippets (header, footer, cards)
+│
+└── static/
+    ├── css/custom.css         ← Minor CSS overrides
+    └── images/
+        └── people/            ← Headshot photos go here
+            └── placeholder.svg
+```
+
+---
+
+## 3. Everyday Content Management
+
+> **Golden rule:** Every content change is a Markdown file edit.
+> No code changes. No database. No CMS login.
+> After editing, run `hugo` to rebuild.
+
+### 3.1 Add / Edit a Person
+
+#### Add a new person
+
+```bash
+# From the site root:
+hugo new people/first-last.md
+```
+
+This creates `content/people/first-last.md` pre-filled from the archetype.
+Open it and fill in the frontmatter fields:
+
+```yaml
+---
+title: "First Last"
+group: "phd"          # faculty | phd | masters | postdoc | alumni
+role: "PhD Student"   # displayed on cards and profile page
+position: 4           # sort order within group (lower = higher on page)
+
+email: "flast@fsu.edu"
+website: "https://..."
+google_scholar: "https://scholar.google.com/citations?user=XXX"
+github: "https://github.com/username"
+linkedin: ""
+cv: ""
+
+photo: "/images/people/first-last.jpg"   # see below
+
+research_interests:
+  - "Program Verification"
+  - "Formal Methods"
+
+joined: "2024"
+
+# Alumni-only: leave blank for current members
+graduated: ""
+current_position: ""
+
+draft: false
+---
+
+Bio text goes here in Markdown.
+```
+
+#### Add a photo
+
+Place a square JPG or PNG (at least 400×400 px) at:
+
+```
+static/images/people/first-last.jpg
+```
+
+Reference it in the frontmatter as `/images/people/first-last.jpg`.
+Until you have a real photo, the site shows a silhouette placeholder automatically.
+
+#### Edit an existing person
+
+Open `content/people/first-last.md` in any text editor and change what you need.
+
+#### Remove a person (mark as alumni)
+
+Change their frontmatter:
+```yaml
+group: "alumni"
+alumni: true
+graduated: "2024"
+current_position: "Postdoc at MIT"
+```
+
+Or simply delete the file to remove them entirely.
+
+---
+
+### 3.2 Add / Edit a Publication
+
+#### Add a new paper
+
+```bash
+hugo new publications/shorttitle-venue-year.md
+# Example:
+hugo new publications/invariants-cav2024.md
+```
+
+Fill in the frontmatter:
+
+```yaml
+---
+title: "Full Paper Title"
+authors:
+  - "Grigory Fedyukovich"   # always list PI exactly this way
+  - "Student Name"
+  - "Collaborator Name"
+year: 2024
+venue: "CAV 2024"
+venue_full: "Computer Aided Verification"
+doi: "10.1007/..."
+pdf_link: "https://link-to-pdf.pdf"
+slides_link: ""
+code_link: "https://github.com/..."
+arxiv_link: ""
+tags:
+  - "invariant-synthesis"
+  - "formal-verification"
+summary: "One sentence about the paper."
+draft: false
+---
+
+Full abstract text goes here.
+```
+
+The paper will automatically appear:
+- On the `/publications/` page, grouped under the correct year.
+- On each author's profile page (matching by exact name).
+
+#### Edit a paper
+
+Open the corresponding `.md` file in `content/publications/` and edit in place.
+
+#### Remove a paper
+
+Delete the `.md` file. It disappears from all listings immediately on next build.
+
+---
+
+### 3.3 Add / Edit a News Item
+
+#### Add a news item
+
+```bash
+hugo new news/2024-descriptive-slug.md
+```
+
+```yaml
+---
+title: "Paper Accepted at CAV 2024"
+date: 2024-05-01          # controls sort order; format: YYYY-MM-DD
+summary: "One sentence summary shown on the news list."
+tags:
+  - "publication"         # award | publication | conference | hiring | misc
+draft: false
+---
+
+Full body of the news item in Markdown.
+You can use **bold**, links, lists, and even images.
+```
+
+The three most recent news items also appear automatically on the homepage.
+
+#### Remove a news item
+
+Delete the file, or set `draft: true` to hide it without deleting.
+
+---
+
+### 3.4 Edit Static Pages (About, Research, Contact)
+
+These pages live in `content/`:
+
+| Page | File |
+|------|------|
+| About | `content/about/_index.md` |
+| Research | `content/research/_index.md` |
+| Contact | `content/contact/_index.md` |
+| Homepage hero | `content/_index.md` |
+
+Just edit the Markdown body below the `---` closing delimiter.
+
+To update the homepage research cards (the six feature boxes), edit the
+`research_highlights` list in `content/_index.md`.
+
+---
+
+## 4. Running Locally
+
+> ⚠️ **Important:** Always use the `--baseURL` flag when running the dev server.
+> Without it, Hugo uses the production URL from `hugo.toml` and all navigation
+> links will return "Page not found" in your local browser.
+
+```bash
+hugo server --port 1313 --baseURL "http://localhost:1313/"
+```
+
+To also see draft pages (e.g. new content marked `draft: true`):
+
+```bash
+hugo server --port 1313 --baseURL "http://localhost:1313/" -D
+```
+
+Open **http://localhost:1313** in your browser.
+The server hot-reloads automatically on every file save — no manual refresh needed.
+
+Press **Ctrl-C** to stop the server.
+
+If port 1313 is already in use, pick any free port:
+
+```bash
+hugo server --port 1314 --baseURL "http://localhost:1314/"
+```
+
+---
+
+## 5. Building for Deployment
+
+```bash
+hugo
+```
+
+All output lands in `public/`. This folder is self-contained: upload its
+entire contents to your web host.
+
+To build with a different base URL (useful for testing on a subdirectory):
+```bash
+hugo --baseURL "https://www.cs.fsu.edu/~grigory/group/"
+```
+
+---
+
+## 6. Deploying to FSU
+
+The CS department provides shell access and web hosting for faculty pages at
+`https://www.cs.fsu.edu/~grigory/`.
+
+### Option A — SCP / SFTP
+
+```bash
+# Build first
+hugo
+
+# Upload to your faculty web directory
+scp -r public/* gfedyukovich@shell.cs.fsu.edu:~/public_html/group/
+```
+
+### Option B — rsync (recommended; only uploads changed files)
+
+```bash
+hugo
+rsync -avz --delete public/ gfedyukovich@shell.cs.fsu.edu:~/public_html/group/
+```
+
+> **Note:** The exact remote path depends on how the CS department configures
+> your web directory. Replace `~/public_html/group/` with the appropriate path.
+> Contact the CS department sysadmin if unsure.
+
+### Option C — GitHub Actions (CI/CD)
+
+If you store the site source in a private GitHub repository, you can automate
+deployment with a workflow file. Ask the group's technical contact for setup help.
+
+---
+
+## 7. Customization
+
+### Change the base URL
+
+Edit `hugo.toml`:
+```toml
+baseURL = 'https://www.cs.fsu.edu/~grigory/group/'
+```
+
+### Change site title / short name
+
+```toml
+[params]
+  groupName = "FSU Program Verification Group"
+  shortName  = "FSU PVG"
+  tagline    = "Your tagline here"
+```
+
+### Change navigation menu items
+
+Edit the `[[menu.main]]` blocks in `hugo.toml`.
+
+### Add/remove navigation links
+
+```toml
+[[menu.main]]
+  identifier = "tools"
+  name       = "Tools"
+  url        = "/tools/"
+  weight     = 45         # controls order (lower = left)
+```
+
+Then create `content/tools/_index.md` with the page content.
+
+### Change FSU colors
+
+Colors are defined in `layouts/partials/head.html` inside the Tailwind config:
+
+```js
+colors: {
+  garnet: { DEFAULT: '#782F40', dark: '#5a1f2e', light: '#9a4a5c' },
+  gold:   { DEFAULT: '#CEB888', dark: '#b09a6a', light: '#e8d9b4' },
+},
+```
+
+### Switch from Tailwind CDN to a compiled bundle (optional, for production)
+
+The Tailwind Play CDN is convenient but includes the full ~350 KB library.
+For production with thousands of visitors, compile Tailwind:
+
+```bash
+npm install -D tailwindcss @tailwindcss/typography
+npx tailwindcss -i ./assets/css/input.css -o ./static/css/tailwind.css --minify
+```
+
+Then replace the `<script src="cdn.tailwindcss.com">` in `layouts/partials/head.html`
+with `<link rel="stylesheet" href="/css/tailwind.css" />`.
+
+---
+
+## 8. Troubleshooting
+
+| Problem | Solution |
+|---------|----------|
+| `hugo: command not found` | Install Hugo ≥ 0.120.0 (see §1). |
+| **Nav links say "Page not found"** | You must start the server with `--baseURL "http://localhost:1313/"` — see §4. |
+| Page shows wrong photo | Check the `photo` path starts with `/images/people/` and the file exists in `static/images/people/`. |
+| New person not appearing | Make sure `draft: false` is set and `group` is one of: `faculty`, `phd`, `masters`, `postdoc`. |
+| Alumni not in "Former Members" | Person must have both `alumni: true` **and** a `graduated:` field in frontmatter. |
+| Paper not grouped by year | The `year` field must be an **integer** (no quotes): `year: 2024`. |
+| News not on homepage | Hugo picks the 3 most recent by `date:`. Check your date format: `YYYY-MM-DD`. |
+| `hugo server` port busy | Use `--port 1314` (and match it in `--baseURL "http://localhost:1314/"`). |
+| Build error on layout | Run `hugo --debug` for detailed template trace output. |
+
+---
+
+*Site built with [Hugo](https://gohugo.io) · Styled with [Tailwind CSS](https://tailwindcss.com)*

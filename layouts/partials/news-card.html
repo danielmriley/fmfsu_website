@@ -1,0 +1,18 @@
+{{/* Partial: news-card.html — expects a news Page as context */}}
+<article class="bg-white rounded-xl border border-gray-100 hover:border-gold/50 shadow-sm hover:shadow-md transition-all p-6 flex flex-col">
+  <div class="flex items-center gap-2 text-xs text-gray-400 mb-3">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+    {{ range .Params.tags }}
+    <span class="bg-garnet/10 text-garnet px-2 py-0.5 rounded-full">{{ . }}</span>
+    {{ end }}
+  </div>
+  <a href="{{ .RelPermalink }}" class="group">
+    <h3 class="font-semibold text-gray-900 group-hover:text-garnet transition-colors text-base leading-snug mb-2">{{ .Title }}</h3>
+  </a>
+  <p class="text-gray-600 text-sm leading-relaxed flex-1">
+    {{ with .Params.summary }}{{ . }}{{ else }}{{ .Summary | truncate 140 }}{{ end }}
+  </p>
+  <a href="{{ .RelPermalink }}" class="mt-4 text-sm text-garnet hover:text-garnet-dark font-medium transition-colors self-start">
+    Read more →
+  </a>
+</article>

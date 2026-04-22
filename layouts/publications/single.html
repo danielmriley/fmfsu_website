@@ -1,0 +1,82 @@
+{{ define "main" }}
+
+{{ partial "page-hero.html" (dict
+  "title"      .Title
+  "subtitle"   (printf "%s · %d" .Params.venue .Params.year)
+  "breadcrumb" (slice (dict "label" "Publications" "url" "/publications/"))
+) }}
+
+<article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+
+  <p class="text-gray-600 mb-4">
+    {{ range $i, $a := .Params.authors }}
+      {{ if $i }}, {{ end }}
+      {{ if eq $a "Grigory Fedyukovich" }}<strong class="text-gray-800">{{ $a }}</strong>{{ else }}{{ $a }}{{ end }}
+    {{ end }}
+  </p>
+
+  <p class="text-garnet font-medium mb-6">
+    {{ .Params.venue }}
+    {{ with .Params.venue_full }}<span class="text-gray-500 font-normal"> — {{ . }}</span>{{ end }}
+    · {{ .Params.year }}
+  </p>
+
+  <div class="flex flex-wrap gap-3 mb-10">
+    {{ with .Params.pdf_link }}
+      <a href="{{ . }}" target="_blank" rel="noopener"
+         class="bg-garnet hover:bg-garnet-dark text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+        📄 PDF
+      </a>
+    {{ end }}
+    {{ with .Params.doi }}
+      <a href="https://doi.org/{{ . }}" target="_blank" rel="noopener"
+         class="border border-garnet text-garnet hover:bg-garnet hover:text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+        DOI
+      </a>
+    {{ end }}
+    {{ with .Params.arxiv_link }}
+      <a href="{{ . }}" target="_blank" rel="noopener"
+         class="border border-garnet text-garnet hover:bg-garnet hover:text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+        arXiv
+      </a>
+    {{ end }}
+    {{ with .Params.slides_link }}
+      <a href="{{ . }}" target="_blank" rel="noopener"
+         class="border border-gray-300 text-gray-600 hover:border-garnet hover:text-garnet text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+        🖥 Slides
+      </a>
+    {{ end }}
+    {{ with .Params.code_link }}
+      <a href="{{ . }}" target="_blank" rel="noopener"
+         class="border border-gray-300 text-gray-600 hover:border-garnet hover:text-garnet text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+        💻 Code
+      </a>
+    {{ end }}
+  </div>
+
+  <div class="bg-gray-50 rounded-xl p-6 mb-8 border-l-4 border-gold">
+    <h2 class="text-sm uppercase tracking-wider text-gray-400 font-semibold mb-3">Abstract</h2>
+    <div class="prose prose-sm max-w-none text-gray-700 leading-relaxed">
+      {{ .Content }}
+    </div>
+  </div>
+
+  {{ with .Params.tags }}
+  <div class="flex flex-wrap gap-2 mb-8">
+    {{ range . }}
+    <span class="bg-gold/20 text-garnet-dark text-xs px-3 py-1 rounded-full">{{ . }}</span>
+    {{ end }}
+  </div>
+  {{ end }}
+
+  <div class="pt-6 border-t border-gray-100">
+    <a href="/publications/" class="inline-flex items-center gap-2 text-sm font-medium text-garnet hover:text-garnet-dark transition-colors">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+      </svg>
+      Back to all publications
+    </a>
+  </div>
+
+</article>
+{{ end }}

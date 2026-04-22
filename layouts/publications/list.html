@@ -1,0 +1,34 @@
+{{ define "main" }}
+
+{{ $total := len .Pages }}
+{{ partial "page-hero.html" (dict
+  "title"    "Publications"
+  "subtitle" (printf "%d papers in formal methods and program verification" $total)
+  "badge"    "Research Output"
+) }}
+
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+
+  {{ with .Content }}
+  <div class="prose max-w-none mb-10 text-gray-600">{{ . }}</div>
+  {{ end }}
+
+  {{ range .Pages.GroupByParam "year" "desc" }}
+  <section class="mb-14" aria-label="{{ .Key }} publications">
+    <div class="flex items-center gap-4 mb-4">
+      <h2 class="text-3xl font-bold text-garnet">{{ .Key }}</h2>
+      <div class="flex-1 h-px bg-gray-100"></div>
+      <span class="text-sm text-gray-400 font-medium">
+        {{ len .Pages }}&nbsp;{{ if eq (len .Pages) 1 }}paper{{ else }}papers{{ end }}
+      </span>
+    </div>
+    <ul class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+      {{ range .Pages }}
+        {{ partial "publication-item.html" . }}
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
+
+</div>
+{{ end }}

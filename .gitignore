@@ -1,0 +1,14 @@
+# Hugo build output — never commit this
+public/
+resources/
+
+# Hugo module cache
+.hugo_build.lock
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
