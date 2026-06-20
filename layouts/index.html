@@ -103,11 +103,11 @@
 
 {{/* ══════════════════════════════════════════════════ TEAM PREVIEW ═══════ */}}
 {{ $allPeople := where site.RegularPages "Section" "people" }}
-{{ $faculty  := where $allPeople ".Params.group" "faculty" }}
-{{ $nonAlumni := where $allPeople ".Params.alumni" "ne" true }}
-{{ $current  := where $nonAlumni ".Params.group" "ne" "faculty" }}
+{{ $faculty := where $allPeople ".Params.group" "faculty" }}
+{{ $nonFaculty := where $allPeople ".Params.group" "ne" "faculty" }}
+{{ $members := (sort (where $nonFaculty ".Params.alumni" "ne" true) ".Params.position" "asc") | append (sort (where $nonFaculty ".Params.alumni" true) ".Params.position" "asc") }}
 
-{{ if or $faculty $current }}
+{{ if or $faculty $members }}
 <section class="py-20 bg-white">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-14">
@@ -123,9 +123,9 @@
     </div>
     {{ end }}
 
-    {{ if $current }}
+    {{ if $members }}
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-5">
-      {{ range sort $current ".Params.position" "asc" }}
+      {{ range $members }}
         {{ partial "person-card.html" (dict "person" . "size" "small") }}
       {{ end }}
     </div>

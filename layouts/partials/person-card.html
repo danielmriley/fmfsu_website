@@ -71,7 +71,13 @@
   </a>
   <a href="{{ $p.RelPermalink }}" class="font-semibold text-gray-900 hover:text-garnet transition-colors text-sm leading-snug">{{ $p.Title }}</a>
   <p class="text-xs text-garnet mt-0.5">{{ $p.Params.role }}</p>
-  {{ with $p.Params.joined }}<p class="text-xs text-gray-400 mt-0.5">Since {{ . }}</p>{{ end }}
+  {{ if $p.Params.alumni }}
+    {{ $tf := $p.Params.joined | default "" }}
+    {{ with $p.Params.graduated }}{{ $tf = printf "%s–%s" $tf (. | time.Format "2006") }}{{ end }}
+    {{ with $tf }}<p class="text-xs text-gray-400 mt-0.5">{{ . }}</p>{{ end }}
+  {{ else }}
+    {{ with $p.Params.joined }}<p class="text-xs text-gray-400 mt-0.5">Since {{ . }}</p>{{ end }}
+  {{ end }}
   {{ with $p.Params.research_interests }}
   <p class="text-xs text-gray-500 mt-2 leading-relaxed">{{ index . 0 }}{{ if gt (len .) 1 }}, {{ index . 1 }}{{ end }}</p>
   {{ end }}

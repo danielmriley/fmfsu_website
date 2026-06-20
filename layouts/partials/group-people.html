@@ -1,0 +1,11 @@
+{{- /*
+  Returns the people in a group, ordered current-members-first (by position),
+  then former members (by position). Former members are no longer split into a
+  separate section — they appear inline, marked by their timeframe on the card.
+
+  Usage: {{ $phd := partial "group-people.html" (dict "people" $allPeople "group" "phd") }}
+*/ -}}
+{{- $g := where .people ".Params.group" .group -}}
+{{- $current := sort (where $g ".Params.alumni" "ne" true) ".Params.position" "asc" -}}
+{{- $former := sort (where $g ".Params.alumni" true) ".Params.position" "asc" -}}
+{{- return ($current | append $former) -}}

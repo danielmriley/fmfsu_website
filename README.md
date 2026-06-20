@@ -142,7 +142,7 @@ Open it and fill in the frontmatter fields:
 ```yaml
 ---
 title: "First Last"
-group: "phd"          # faculty | phd | masters | postdoc | alumni
+group: "phd"          # faculty | phd | masters | postdoc  (keep this even after they leave)
 role: "PhD Student"   # displayed on cards and profile page
 position: 4           # sort order within group (lower = higher on page)
 
@@ -161,8 +161,9 @@ research_interests:
 
 joined: "2024"
 
-# Alumni-only: leave blank for current members
-graduated: ""
+# Former-member-only: leave blank for current members.
+# graduated MUST be an ISO date (not a bare string) so it sorts and formats.
+graduated: ""                       # e.g. 2026-05-01  (renders as "May 2026")
 current_position: ""
 
 draft: false
@@ -186,17 +187,20 @@ Until you have a real photo, the site shows a silhouette placeholder automatical
 
 Open `content/people/first-last.md` in any text editor and change what you need.
 
-#### Remove a person (mark as alumni)
+#### Mark a person as a former member
 
-Change their frontmatter:
+Former members stay on the People page, listed inline within their original
+role section and marked by their timeframe (e.g. `2021–2026`) instead of a
+"Since" date. Keep their `group` as-is and add:
 ```yaml
-group: "alumni"
 alumni: true
-graduated: "2024"
-current_position: "Postdoc at MIT"
+graduated: 2024-05-01            # ISO date (NOT a bare string) — drives the timeframe
+current_position: "Postdoc at MIT"   # optional; shown on their profile page
 ```
 
-Or simply delete the file to remove them entirely.
+Do **not** change `group` to `alumni` — sections render by real role
+(faculty/phd/masters/postdoc), so a former member needs their original group
+to appear. Or simply delete the file to remove them entirely.
 
 ---
 
@@ -443,7 +447,7 @@ If you add new utility classes inside a `.md` file (rare), make sure the
 | **Nav links say "Page not found"** | You must start the server with `--baseURL "http://localhost:1313/"` — see §4. |
 | Page shows wrong photo | Check the `photo` path starts with `/images/people/` and the file exists in `static/images/people/`. |
 | New person not appearing | Make sure `draft: false` is set and `group` is one of: `faculty`, `phd`, `masters`, `postdoc`. |
-| Alumni not in "Former Members" | Person must have both `alumni: true` **and** a `graduated:` field in frontmatter. |
+| Former member missing or build fails on their page | They need `alumni: true`, their original `group` (not `alumni`), and `graduated` as an **ISO date** (`2026-05-01`, not `"2026"`). |
 | Paper not grouped by year | The `year` field must be an **integer** (no quotes): `year: 2024`. |
 | News not on homepage | Hugo picks the 3 most recent by `date:`. Check your date format: `YYYY-MM-DD`. |
 | `hugo server` port busy | Use `--port 1314` (and match it in `--baseURL "http://localhost:1314/"`). |

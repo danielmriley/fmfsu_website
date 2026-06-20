@@ -2,7 +2,7 @@
 # ── Display name shown everywhere ──────────────────────────────────────────
 title: "First Last"
 
-# ── group: faculty | phd | masters | postdoc | alumni  (used for filtering) ─
+# ── group: faculty | phd | masters | postdoc  (keep as-is even for alumni) ──
 group: "phd"
 
 # ── Shown on the profile card and profile page ─────────────────────────────

@@ -8,11 +8,10 @@
 </div>
 
 {{ $allPeople := .Pages }}
-{{ $faculty   := sort (where $allPeople ".Params.group" "faculty")  ".Params.position" "asc" }}
-{{ $phd       := sort (where (where $allPeople ".Params.group" "phd")     ".Params.alumni" "ne" true) ".Params.position" "asc" }}
-{{ $masters   := sort (where (where $allPeople ".Params.group" "masters") ".Params.alumni" "ne" true) ".Params.position" "asc" }}
-{{ $postdoc   := sort (where (where $allPeople ".Params.group" "postdoc") ".Params.alumni" "ne" true) ".Params.position" "asc" }}
-{{ $alumni    := sort (where $allPeople ".Params.alumni" true)       ".Params.graduated" "desc" }}
+{{ $faculty := partial "group-people.html" (dict "people" $allPeople "group" "faculty") }}
+{{ $postdoc := partial "group-people.html" (dict "people" $allPeople "group" "postdoc") }}
+{{ $phd     := partial "group-people.html" (dict "people" $allPeople "group" "phd") }}
+{{ $masters := partial "group-people.html" (dict "people" $allPeople "group" "masters") }}
 
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-20">
 
@@ -64,39 +63,6 @@
       {{ range $masters }}
         {{ partial "person-card.html" (dict "person" . "size" "small") }}
       {{ end }}
-    </div>
-  </section>
-  {{ end }}
-
-  {{/* ── Former Members ─────────────────────────────────────────────── */}}
-  {{ if $alumni }}
-  <section aria-labelledby="alumni-heading">
-    <h2 id="alumni-heading" class="text-2xl font-bold text-gray-900 mb-2">Former Members</h2>
-    <div class="w-12 h-1 bg-gold rounded-full mb-8"></div>
-    <div class="overflow-x-auto">
-      <table class="min-w-full text-sm">
-        <caption class="sr-only">Former group members and their current positions</caption>
-        <thead>
-          <tr class="border-b border-gray-200 text-left text-gray-500 uppercase tracking-wider text-xs">
-            <th scope="col" class="pb-3 pr-6 font-semibold">Name</th>
-            <th scope="col" class="pb-3 pr-6 font-semibold">Degree</th>
-            <th scope="col" class="pb-3 pr-6 font-semibold">Graduated</th>
-            <th scope="col" class="pb-3 font-semibold">Current Position</th>
-          </tr>
-        </thead>
-        <tbody>
-          {{ range $alumni }}
-          <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
-            <td class="py-3 pr-6">
-              <a href="{{ .RelPermalink }}" class="font-medium text-gray-900 hover:text-garnet transition-colors">{{ .Title }}</a>
-            </td>
-            <td class="py-3 pr-6 text-gray-600">{{ .Params.role }}</td>
-            <td class="py-3 pr-6 text-gray-500">{{ with .Params.graduated }}{{ . | time.Format "January 2006" }}{{ end }}</td>
-            <td class="py-3 text-gray-600">{{ .Params.current_position | default "—" }}</td>
-          </tr>
-          {{ end }}
-        </tbody>
-      </table>
     </div>
   </section>
   {{ end }}
