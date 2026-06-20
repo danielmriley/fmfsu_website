@@ -3,7 +3,7 @@
 <div class="bg-garnet py-12 md:py-16">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <h1 class="text-3xl md:text-4xl font-bold text-white">People</h1>
-    <p class="text-gold/80 mt-2 font-light">The researchers behind the work</p>
+    <p class="text-gold mt-2 font-light">The researchers behind the work</p>
   </div>
 </div>
 
@@ -75,12 +75,13 @@
     <div class="w-12 h-1 bg-gold rounded-full mb-8"></div>
     <div class="overflow-x-auto">
       <table class="min-w-full text-sm">
+        <caption class="sr-only">Former group members and their current positions</caption>
         <thead>
           <tr class="border-b border-gray-200 text-left text-gray-500 uppercase tracking-wider text-xs">
-            <th class="pb-3 pr-6 font-semibold">Name</th>
-            <th class="pb-3 pr-6 font-semibold">Degree</th>
-            <th class="pb-3 pr-6 font-semibold">Graduated</th>
-            <th class="pb-3 font-semibold">Current Position</th>
+            <th scope="col" class="pb-3 pr-6 font-semibold">Name</th>
+            <th scope="col" class="pb-3 pr-6 font-semibold">Degree</th>
+            <th scope="col" class="pb-3 pr-6 font-semibold">Graduated</th>
+            <th scope="col" class="pb-3 font-semibold">Current Position</th>
           </tr>
         </thead>
         <tbody>
@@ -90,7 +91,7 @@
               <a href="{{ .RelPermalink }}" class="font-medium text-gray-900 hover:text-garnet transition-colors">{{ .Title }}</a>
             </td>
             <td class="py-3 pr-6 text-gray-600">{{ .Params.role }}</td>
-            <td class="py-3 pr-6 text-gray-500">{{ .Params.graduated }}</td>
+            <td class="py-3 pr-6 text-gray-500">{{ with .Params.graduated }}{{ . | time.Format "January 2006" }}{{ end }}</td>
             <td class="py-3 text-gray-600">{{ .Params.current_position | default "—" }}</td>
           </tr>
           {{ end }}

@@ -8,7 +8,7 @@ group: "phd"
 # ── Shown on the profile card and profile page ─────────────────────────────
 role: "PhD Student"
 
-# ── Sort order within group (1 = first) ────────────────────────────────────
+# ── Sort order within group (1 = first); use a UNIQUE number per group ──────
 position: 99
 
 # ── Contact & links (leave blank if not applicable) ────────────────────────
@@ -33,6 +33,7 @@ research_interests:
 joined: "{{ now.Year }}"
 
 # ── Alumni-only fields (leave blank for current members) ───────────────────
+#    graduated: ISO date, e.g. 2026-05-01 (rendered as "May 2026", sorts chronologically)
 graduated: ""
 current_position: ""
 

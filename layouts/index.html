@@ -21,7 +21,7 @@
         {{ .Params.hero_title | default site.Params.groupName }}
       </h1>
 
-      <p class="text-xl md:text-2xl text-gold/90 font-light mb-6 leading-snug">
+      <p class="text-xl md:text-2xl text-gold font-light mb-6 leading-snug">
         {{ .Params.tagline | default site.Params.tagline }}
       </p>
 
@@ -30,11 +30,11 @@
       </p>
 
       <div class="flex flex-wrap gap-4">
-        <a href="/people/"
+        <a href="{{ "people/" | relURL }}"
            class="bg-gold hover:bg-gold-dark text-garnet-dark font-semibold px-7 py-3 rounded-lg transition-colors shadow-md">
           Meet Our Team
         </a>
-        <a href="/publications/"
+        <a href="{{ "publications/" | relURL }}"
            class="border-2 border-white/50 hover:border-white text-white hover:bg-white/10 font-semibold px-7 py-3 rounded-lg transition-colors">
           View Publications
         </a>
@@ -66,7 +66,7 @@
     </div>
 
     <div class="text-center mt-12">
-      <a href="/research/" class="inline-flex items-center gap-2 text-garnet hover:text-garnet-dark font-semibold transition-colors">
+      <a href="{{ "research/" | relURL }}" class="inline-flex items-center gap-2 text-garnet hover:text-garnet-dark font-semibold transition-colors">
         Explore all research areas
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
@@ -87,7 +87,7 @@
         <h2 class="text-3xl font-bold text-gray-900">Latest News</h2>
         <div class="w-16 h-1 bg-gold rounded-full mt-4"></div>
       </div>
-      <a href="/news/" class="text-sm font-medium text-garnet hover:text-garnet-dark transition-colors">
+      <a href="{{ "news/" | relURL }}" class="text-sm font-medium text-garnet hover:text-garnet-dark transition-colors">
         All news →
       </a>
     </div>
@@ -132,7 +132,7 @@
     {{ end }}
 
     <div class="text-center mt-12">
-      <a href="/people/" class="inline-flex items-center gap-2 text-garnet hover:text-garnet-dark font-semibold transition-colors">
+      <a href="{{ "people/" | relURL }}" class="inline-flex items-center gap-2 text-garnet hover:text-garnet-dark font-semibold transition-colors">
         Meet everyone
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>

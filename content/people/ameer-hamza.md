@@ -3,7 +3,7 @@ title: "Ameer Hamza"
 group: "phd"
 role: "PhD"
 alumni: true
-graduated: "May 2026"
+graduated: 2026-05-01
 current_position: ""
 position: 5
 
@@ -31,7 +31,7 @@ Ameer Hamza is a PhD candidate in the
 [Department of Computer Science](https://www.cs.fsu.edu) at
 [Florida State University](https://www.fsu.edu), advised by
 [Prof. Grigory Fedyukovich](/people/grigory-fedyukovich/).
-He expects to graduate in May 2026.
+He graduated in May 2026.
 
 Ameer's research spans **relational verification** and **type-based program
 analysis**, with a focus on developing automated techniques that can reason

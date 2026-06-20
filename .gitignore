@@ -12,3 +12,7 @@ Thumbs.db
 .vscode/
 *.swp
 *.swo
+
+# Hugo writeStats output (only needed for a Tailwind purge step)
+hugo_stats.json
+node_modules

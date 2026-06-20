@@ -28,7 +28,7 @@
       {{ range $i, $crumb := . }}
         {{ if $i }}<span class="text-white/30 mx-0.5">/</span>{{ end }}
         {{ with $crumb.url }}
-          <a href="{{ . }}" class="text-white/60 hover:text-gold transition-colors">{{ $crumb.label }}</a>
+          <a href="{{ . | strings.TrimPrefix "/" | relURL }}" class="text-white/60 hover:text-gold transition-colors">{{ $crumb.label }}</a>
         {{ else }}
           <span class="text-white/90">{{ $crumb.label }}</span>
         {{ end }}
@@ -44,7 +44,7 @@
 
     <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight max-w-3xl">{{ $title }}</h1>
     {{ with $subtitle }}
-    <p class="text-xl text-gold/90 font-light mt-3 max-w-2xl leading-snug">{{ . }}</p>
+    <p class="text-xl text-gold font-light mt-3 max-w-2xl leading-snug">{{ . }}</p>
     {{ end }}
   </div>
 </section>

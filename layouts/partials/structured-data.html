@@ -1,0 +1,46 @@
+{{- /*
+  schema.org JSON-LD, scoped by page type:
+    - home              → Organization
+    - people single     → Person (with sameAs from their profile links)
+    - publications single → ScholarlyArticle
+*/ -}}
+{{- if .IsHome -}}
+{{- $data := dict
+  "@context" "https://schema.org"
+  "@type" "Organization"
+  "name" site.Params.groupName
+  "url" site.BaseURL
+  "description" site.Params.description
+  "parentOrganization" (dict "@type" "CollegeOrUniversity" "name" site.Params.fsuName "url" site.Params.fsuURL)
+-}}
+<script type="application/ld+json">{{ $data | jsonify (dict "indent" "  ") | safeJS }}</script>
+{{- else if and .IsPage (eq .Section "people") -}}
+{{- $sameAs := slice -}}
+{{- with .Params.google_scholar }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+{{- with .Params.github }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+{{- with .Params.linkedin }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+{{- with .Params.website }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+{{- $data := dict
+  "@context" "https://schema.org"
+  "@type" "Person"
+  "name" .Title
+  "url" .Permalink
+  "affiliation" (dict "@type" "Organization" "name" site.Params.groupName "url" site.BaseURL)
+-}}
+{{- with .Params.role }}{{ $data = merge $data (dict "jobTitle" .) }}{{ end -}}
+{{- if $sameAs }}{{ $data = merge $data (dict "sameAs" $sameAs) }}{{ end -}}
+<script type="application/ld+json">{{ $data | jsonify (dict "indent" "  ") | safeJS }}</script>
+{{- else if and .IsPage (eq .Section "publications") -}}
+{{- $authors := slice -}}
+{{- range .Params.authors }}{{ $authors = $authors | append (dict "@type" "Person" "name" .) }}{{ end -}}
+{{- $data := dict
+  "@context" "https://schema.org"
+  "@type" "ScholarlyArticle"
+  "headline" .Title
+  "author" $authors
+  "datePublished" (string .Params.year)
+  "publisher" (dict "@type" "Organization" "name" (or .Params.venue_full .Params.venue))
+-}}
+{{- with .Params.doi }}{{ $data = merge $data (dict "sameAs" (printf "https://doi.org/%s" .)) }}{{ end -}}
+<script type="application/ld+json">{{ $data | jsonify (dict "indent" "  ") | safeJS }}</script>
+{{- end -}}

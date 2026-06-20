@@ -3,7 +3,7 @@ title: "Ilia Zlatkin"
 group: "masters"
 role: "MS Computer Science"
 alumni: true
-graduated: "Spring 2023"
+graduated: 2023-05-01
 current_position: ""
 position: 10
 

@@ -27,7 +27,10 @@ in the [Department of Computer Science](https://www.cs.fsu.edu) at
 
 ### Install Hugo
 
-Hugo is a single binary — no Node.js or package manager needed.
+Hugo is a single binary. Building and **deploying** the site needs only Hugo —
+no Node.js. Node is required *only* if you change the CSS/Tailwind classes and
+need to recompile the stylesheet (see §7); the compiled CSS is committed, so
+day-to-day content edits and deploys stay Hugo-only.
 
 **macOS (Homebrew):**
 ```bash
@@ -55,7 +58,9 @@ You need **v0.120.0 or newer**.
 
 ```bash
 cd fmfsu_website
-hugo server -D          # -D also renders draft pages
+# --baseURL flattens the production subdirectory path for local dev;
+# without it, content is served under /~grigory/group/ and localhost:1313 404s.
+hugo server --baseURL "http://localhost:1313/" -D   # -D also renders draft pages
 ```
 
 Open **http://localhost:1313** in your browser. Changes to any file
@@ -99,9 +104,17 @@ fmfsu_website/
 │   ├── contact/               ← Contact page
 │   └── partials/              ← Reusable snippets (header, footer, cards)
 │
+├── assets/
+│   └── css/
+│       ├── main.css           ← Tailwind source (edit this)
+│       └── app.css            ← Compiled output, committed (don't edit by hand)
+│
+├── tailwind.config.js         ← Brand colors, fonts, typography plugin
+│
 └── static/
-    ├── css/custom.css         ← Minor CSS overrides
+    ├── fonts/                 ← Self-hosted Inter (.woff2)
     └── images/
+        ├── og-default.png     ← Default social share card
         └── people/            ← Headshot photos go here
             └── placeholder.svg
 ```
@@ -398,29 +411,27 @@ Edit the `[[menu.main]]` blocks in `hugo.toml`.
 
 Then create `content/tools/_index.md` with the page content.
 
-### Change FSU colors
+### Editing styles (compiled Tailwind)
 
-Colors are defined in `layouts/partials/head.html` inside the Tailwind config:
+Tailwind is **compiled locally**, not loaded from a CDN. The minified output
+(`assets/css/app.css`) is committed and served by Hugo with a fingerprinted,
+SRI-protected `<link>`, so deploys need only Hugo.
 
-```js
-colors: {
-  garnet: { DEFAULT: '#782F40', dark: '#5a1f2e', light: '#9a4a5c' },
-  gold:   { DEFAULT: '#CEB888', dark: '#b09a6a', light: '#e8d9b4' },
-},
-```
-
-### Switch from Tailwind CDN to a compiled bundle (optional, for production)
-
-The Tailwind Play CDN is convenient but includes the full ~350 KB library.
-For production with thousands of visitors, compile Tailwind:
+You only touch Node when you add or change CSS:
 
 ```bash
-npm install -D tailwindcss @tailwindcss/typography
-npx tailwindcss -i ./assets/css/input.css -o ./static/css/tailwind.css --minify
+npm install            # once, installs Tailwind + the typography plugin
+npm run build:css      # recompile after changing classes; or `npm run watch:css`
 ```
 
-Then replace the `<script src="cdn.tailwindcss.com">` in `layouts/partials/head.html`
-with `<link rel="stylesheet" href="/css/tailwind.css" />`.
+Then commit the updated `assets/css/app.css`.
+
+- **Brand colors / fonts** live in `tailwind.config.js` (`theme.extend`).
+- **Global CSS** (`@font-face`, focus ring, prose tweaks) lives in `assets/css/main.css`.
+- **Inter** is self-hosted from `static/fonts/` — no Google Fonts request at runtime.
+
+If you add new utility classes inside a `.md` file (rare), make sure the
+`content` globs in `tailwind.config.js` cover it, then recompile.
 
 ---
 

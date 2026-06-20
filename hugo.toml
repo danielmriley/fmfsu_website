@@ -2,10 +2,19 @@ baseURL = 'https://www.cs.fsu.edu/~grigory/group/'
 languageCode = 'en-us'
 title = 'FSU Program Verification Group'
 
+# Tags are rendered as inert badges only — no term pages are linked anywhere,
+# so we suppress taxonomy/term page generation (overrides Hugo's defaults).
+disableKinds = ['taxonomy', 'term']
+
+# Emit a robots.txt (served from the site root) advertising the sitemap.
+enableRobotsTXT = true
+
 # ─── Site-wide parameters ────────────────────────────────────────────────────
 [params]
   groupName    = "FSU Program Verification Group"
   shortName    = "FSU PVG"
+  piName       = "Grigory Fedyukovich"   # group lead; bolded in author lists
+  ogImage      = "/images/og-default.png" # site-wide default social share image (1200×630)
   tagline      = "Advancing Program Correctness through Formal Methods"
   description  = "We develop automated techniques and tools for formal verification of software systems, with a focus on invariant synthesis, relational verification, and SMT-based reasoning."
   email        = "gfedyukovich@fsu.edu"
@@ -63,14 +72,6 @@ title = 'FSU Program Verification Group'
   [markup.highlight]
     style     = "monokai"
     noClasses = true
-
-# ─── Taxonomies ──────────────────────────────────────────────────────────────
-[taxonomies]
-  tag = "tags"
-
-# ─── Build settings ──────────────────────────────────────────────────────────
-[build]
-  writeStats = true
 
 [minify]
   disableXML = true

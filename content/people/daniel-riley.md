@@ -3,7 +3,7 @@ title: "Daniel Riley"
 group: "phd"
 role: "PhD"
 alumni: true
-graduated: "May 2026"
+graduated: 2026-05-01
 current_position: ""
 position: 4
 
@@ -30,7 +30,7 @@ Daniel Riley is a PhD candidate in the
 [Department of Computer Science](https://www.cs.fsu.edu) at
 [Florida State University](https://www.fsu.edu), advised by
 [Prof. Grigory Fedyukovich](/people/grigory-fedyukovich/).
-He joined the program in January 2020 and expects to graduate in May 2026.
+He joined the program in January 2020 and graduated in May 2026.
 
 Daniel's research sits at the intersection of **formal verification** and
 **programming language theory**, with a focus on automated reasoning about

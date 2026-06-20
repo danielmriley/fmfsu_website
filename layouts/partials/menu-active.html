@@ -1,0 +1,14 @@
+{{- /*
+  Returns true when the menu entry at .url is the active one for .page.
+
+  - Home is active ONLY on the home page (its menu URL is a prefix of every
+    page under the subdirectory baseURL, so a plain hasPrefix lights it up
+    everywhere — guard against that explicitly).
+  - Other sections are active on an exact match or for any descendant page.
+
+  Usage: {{ $active := partial "menu-active.html" (dict "page" $ "url" .URL) }}
+*/ -}}
+{{- $cur := .page.RelPermalink -}}
+{{- $home := .page.Site.Home.RelPermalink -}}
+{{- $url := .url -}}
+{{- return cond (eq $url $home) (eq $cur $home) (or (eq $cur $url) (hasPrefix $cur $url)) -}}

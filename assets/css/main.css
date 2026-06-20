@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Self-hosted Inter (replaces the Google Fonts CDN) ───────────────────────
+   Paths are relative to the published stylesheet (/css/app.<hash>.css), so
+   ../fonts/ resolves correctly under the site's subdirectory baseURL.        */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 300; font-display: swap; src: url('../fonts/inter-300.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/inter-400.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url('../fonts/inter-500.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url('../fonts/inter-600.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: swap; src: url('../fonts/inter-700.woff2') format('woff2'); }
+
+/* ── Global focus ring: garnet outline (light bg) + gold halo (dark bg) ───── */
+:focus-visible {
+  outline: 2px solid #782F40;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(206, 184, 136, 0.6);
+}
+
+/* ── Photo placeholder background ────────────────────────────────────────── */
+img[src$="placeholder.svg"] { background: #f3f4f6; }
+
+/* ── Prose table refinements (the typography plugin handles the rest) ─────── */
+.prose table { font-size: 0.9rem; }
+.prose thead th { background-color: #f9fafb; }

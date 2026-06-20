@@ -1,0 +1,19 @@
+{{- /*
+  Link render hook — makes Markdown links deploy-safe under the site's
+  subdirectory baseURL (e.g. /~grigory/group/).
+
+  - External links (with a scheme) open in a new tab with rel="noopener".
+  - In-page anchors (#…) are left untouched.
+  - Root-relative links (/people/…) are rewritten through relURL so they
+    resolve under the baseURL path instead of the server root.
+*/ -}}
+{{- $dest := .Destination -}}
+{{- $u := urls.Parse $dest -}}
+{{- if $u.IsAbs -}}
+  <a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }} target="_blank" rel="noopener">{{ .Text | safeHTML }}</a>
+{{- else if hasPrefix $dest "#" -}}
+  <a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- else -}}
+  {{- if hasPrefix $dest "/" -}}{{- $dest = $dest | strings.TrimPrefix "/" | relURL -}}{{- end -}}
+  <a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- end -}}

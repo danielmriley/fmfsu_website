@@ -20,7 +20,7 @@
       <p class="text-sm text-gray-600 mt-1">
         {{ range $i, $a := $p.Params.authors }}
           {{ if $i }}, {{ end }}
-          {{ if eq $a "Grigory Fedyukovich" }}<strong class="text-gray-800">{{ $a }}</strong>{{ else }}{{ $a }}{{ end }}
+          {{ if eq $a site.Params.piName }}<strong class="text-gray-800">{{ $a }}</strong>{{ else }}{{ $a }}{{ end }}
         {{ end }}
       </p>
 

@@ -1,7 +1,7 @@
 ---
 title: "Malachi McInvale"
 group: "masters"
-role: "MS Computer Science"
+role: "MS Student"
 position: 1
 
 email: ""

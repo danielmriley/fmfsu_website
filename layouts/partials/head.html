@@ -1,49 +1,55 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}" />
-<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
 
-<!-- Tailwind CSS Play CDN — swap for a compiled bundle before high-traffic launch -->
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        colors: {
-          garnet: { DEFAULT: '#782F40', dark: '#5a1f2e', light: '#9a4a5c' },
-          gold:   { DEFAULT: '#CEB888', dark: '#b09a6a', light: '#e8d9b4' },
-        },
-        fontFamily: {
-          sans:  ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        },
-        typography: (theme) => ({
-          DEFAULT: {
-            css: {
-              color: theme('colors.gray.800'),
-              a: { color: theme('colors.garnet.DEFAULT') },
-              'h1,h2,h3,h4': { color: theme('colors.gray.900') },
-            },
-          },
-        }),
-      },
-    },
-    plugins: [],
-  }
-</script>
+{{/* Description: page → summary → auto-summary → site default */}}
+{{ $desc := .Description }}
+{{ if not $desc }}{{ $desc = .Params.summary }}{{ end }}
+{{ if not $desc }}{{ with .Summary }}{{ $desc = . }}{{ end }}{{ end }}
+{{ if not $desc }}{{ $desc = site.Params.description }}{{ end }}
+{{ $desc = $desc | plainify | chomp | truncate 240 }}
 
-<!-- Google Fonts: Inter -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+{{/* Formatted document title, shared by <title> and OG/Twitter */}}
+{{ $docTitle := cond .IsHome site.Title (printf "%s · %s" .Title site.Title) }}
 
-<!-- Custom overrides -->
-<link rel="stylesheet" href="/css/custom.css" />
+{{/* Social share image: page photo → site-wide default (may be empty) */}}
+{{ $ogImage := .Params.photo | default site.Params.ogImage }}
+
+<meta name="description" content="{{ $desc }}" />
+<title>{{ $docTitle }}</title>
+
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml" />
+<meta name="theme-color" content="#782F40" />
+
+{{/* Compiled Tailwind bundle — built locally via `npm run build:css`, then
+     minified + fingerprinted (with SRI) by Hugo. No runtime CDN. */}}
+{{ $css := resources.Get "css/app.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" />
+
+{{/* Self-hosted Inter — preload the weights used above the fold */}}
+<link rel="preload" as="font" type="font/woff2" crossorigin href="{{ "fonts/inter-400.woff2" | relURL }}" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="{{ "fonts/inter-600.woff2" | relURL }}" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="{{ "fonts/inter-700.woff2" | relURL }}" />
 
 <link rel="canonical" href="{{ .Permalink }}" />
 
+{{/* RSS auto-discovery for the current section/home feed */}}
+{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $.Site.Title }}" />{{ end }}
+
 <!-- Open Graph -->
-<meta property="og:title"       content="{{ .Title }}" />
-<meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}" />
+<meta property="og:site_name"   content="{{ site.Title }}" />
+<meta property="og:locale"      content="en_US" />
+<meta property="og:title"       content="{{ $docTitle }}" />
+<meta property="og:description" content="{{ $desc }}" />
 <meta property="og:url"         content="{{ .Permalink }}" />
 <meta property="og:type"        content="{{ if .IsPage }}article{{ else }}website{{ end }}" />
-{{ with .Params.photo }}<meta property="og:image" content="{{ site.BaseURL }}{{ . }}" />{{ end }}
+{{ with $ogImage }}<meta property="og:image" content="{{ . | strings.TrimPrefix "/" | absURL }}" />{{ end }}
+
+<!-- Twitter Card -->
+<meta name="twitter:card"        content="{{ with $ogImage }}summary_large_image{{ else }}summary{{ end }}" />
+<meta name="twitter:title"       content="{{ $docTitle }}" />
+<meta name="twitter:description" content="{{ $desc }}" />
+{{ with $ogImage }}<meta name="twitter:image" content="{{ . | strings.TrimPrefix "/" | absURL }}" />{{ end }}
+
+{{/* Scholarly + structured metadata */}}
+{{ if and .IsPage (eq .Section "publications") }}{{ partial "citation-meta.html" . }}{{ end }}
+{{ partial "structured-data.html" . }}
